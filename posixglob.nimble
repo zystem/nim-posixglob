@@ -17,7 +17,9 @@ task buildRelease, "Build release smoke binary":
 task test, "Run all tests":
   mkDir "build"
   mkDir "build/nimcache"
+  rmDir "build/junit"
   exec "nim c -r --nimcache:build/nimcache/test --path:src tests/all.nim"
+  exec "nim c -r --nimcache:build/nimcache/check-junit --out:build/check_junit tests/check_junit.nim build/junit/all.xml"
 
 task testBasic, "Run API smoke tests":
   mkDir "build"
