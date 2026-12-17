@@ -13,6 +13,7 @@ requires "nim >= 1.6.0"
 task buildRelease, "Build release smoke binary":
   mkDir "build"
   exec "nim c -d:release --nimcache:build/nimcache/release --path:src --out:build/posixglob-basic examples/basic.nim"
+  cpFile "build/posixglob-basic", "build/posixglob-basic-linux-amd64"
 
 task test, "Run all tests":
   mkDir "build"
