@@ -1,5 +1,8 @@
 # posixglob
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18308/badge)](https://www.bestpractices.dev/projects/18308)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/zystem/nim-posixglob/badge)](https://scorecard.dev/viewer/?uri=github.com/zystem/nim-posixglob)
+
 Match a string against a POSIX shell-style glob pattern in Nim, using the system `fnmatch()`.
 
 ## When to use it, and when not

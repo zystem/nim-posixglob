@@ -1,3 +1,9 @@
+/* Hardening: fortified libc calls when the compiler optimizes (the macro
+   needs -O1 or more, and must come before any system header). */
+#if defined(__OPTIMIZE__) && !defined(_FORTIFY_SOURCE)
+#define _FORTIFY_SOURCE 2
+#endif
+
 #include "fnmatch_shim.h"
 
 #include <fnmatch.h>

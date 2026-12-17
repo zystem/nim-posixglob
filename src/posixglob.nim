@@ -8,7 +8,9 @@ import std/strutils
 when not defined(posix):
   {.error: "posixglob requires a POSIX-like system with fnmatch().".}
 
-{.compile: "posixglob/fnmatch_shim.c".}
+# Hardening flags for the C shim: stack protector on every function that has
+# an array or an address taken. _FORTIFY_SOURCE is set inside the shim.
+{.compile("posixglob/fnmatch_shim.c", "-fstack-protector-strong").}
 
 const
   pgNoEscape* = 1.cint
