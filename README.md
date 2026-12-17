@@ -1,62 +1,57 @@
 # posixglob
 
-Small POSIX glob pattern matcher for Nim.
+Match a string against a POSIX shell-style glob pattern in Nim, using the system `fnmatch()`.
 
-`posixglob` is a thin Nim wrapper around the system `fnmatch()` function. It is intended for matching strings against POSIX shell-style glob patterns.
+## When to use it, and when not
 
-It supports the POSIX glob syntax provided by `fnmatch()`:
+Use it when you need exactly what the C library's `fnmatch()` does (`*`, `?`, `[abc]`, `[a-z]`, `[!abc]`) and you want the same answer as the shell on that system.
 
-```text
-*
-?
-[abc]
-[a-z]
-[!abc]
-```
+Do **not** use it when you need:
 
-It does **not** implement Bash/Git extensions such as:
+- `**`, `{a,b}`, `@(a|b)`, `!(a)` or other Bash/Git extensions. They are not in `fnmatch()` and this package will not add them. Use a package with its own matcher.
+- Windows. There is no `fnmatch()` there.
+- Walking directories. This package only matches one string against one pattern.
+
+## How it is built
 
 ```text
-**
-@(foo|bar)
-!(foo)
-{foo,bar}
+your Nim code --> posixglob.nim --> fnmatch_shim.c --> libc fnmatch()
+  (globMatch)      (flags set)      (FNM_* macros)      (the match)
 ```
 
-## Supported systems
+The C shim exists because `FNM_*` are macros, not symbols, and their values differ between systems. Nim compiles the shim together with your program. There is no library to install.
 
-This package targets POSIX-like systems with `fnmatch()`:
+## Try it
 
-- Linux with glibc: Debian, Ubuntu, RHEL, Fedora, etc.
-- Linux with musl: Alpine Linux
-- FreeBSD
-- OpenBSD
-- NetBSD
-- macOS
-
-Windows is not supported by this package.
-
-## Why a small C shim exists
-
-`FNM_*` constants are C preprocessor macros, not exported symbols. Their numeric values are not guaranteed by POSIX.
-
-For portability, this package vendors a tiny C shim that maps stable Nim-side flags to the native system `FNM_*` macros at compile time.
-
-There is no external `libposixglob.so` or `libposixglob.a` dependency. Nim compiles the shim together with your program.
-
-## Installation
-
-From a local checkout:
+Needs only Nim (2.x) and a POSIX system. From a checkout:
 
 ```sh
-nimble install
+nim c -r --path:src examples/basic.nim
 ```
 
-From Git:
+It prints (compiler lines are cut with `--hints:off --verbosity:0`):
 
-```sh
-nimble install https://github.com/zystem/nim-posixglob
+<!-- try-it-output -->
+```text
+true
+false
+false
+true
 ```
+
+The four lines answer, in order: `*.nim` against `main.nim`; `src/*.nim` against `src/app/main.nim` with `gfPathName`; `[!0-9]*.nim` against `1main.nim`; a parsed list `dev-*, ops-*` against `ops-tool`. The tests run this program and compare its output with the block above.
+
+Next: [usage](#usage), then the [reference](docs/reference.md).
+
+## Install
+
+| Way | For | Command |
+|---|---|---|
+| Nimble from Git | your project (production) | `nimble install https://github.com/zystem/nim-posixglob` |
+| Nimble from a checkout | development and tests | `nimble install` in the checkout |
+| Source copy | not recommended | copy `src/posixglob.nim` and `src/posixglob/` together |
+
+Pin a version in your `.nimble` file (`requires "posixglob == 0.1.6"`); see [supported versions](docs/supported-versions.md).
 
 ## Usage
 
@@ -81,116 +76,39 @@ doAssert not globMatch("*", ".env", {gfPeriod})
 doAssert globMatch(".*", ".env", {gfPeriod})
 ```
 
-Check optional extension support:
+`gfCaseFold` and `gfLeadingDir` are libc extensions. Ask first:
 
 ```nim
-import posixglob
-
 if supports(gfCaseFold):
   doAssert globMatch("a", "A", {gfCaseFold})
 ```
 
-Comma-separated pattern lists are application-level syntax, not POSIX glob
-syntax. Use `parseGlobPatterns()` when you want to accept values such as an
-environment variable:
+A comma-separated list is application syntax, not glob syntax. `parseGlobPatterns()` splits it (items are stripped, empty items dropped) and `globMatchAny()` tests all of them:
 
 ```nim
-import posixglob
-
 let patterns = parseGlobPatterns("dev-*,ops-*,repo-?")
-
-if globMatchAny(patterns, "ops-tool"):
-  echo "match"
+doAssert globMatchAny(patterns, "ops-tool")
 ```
 
-## API
+## Glossary
 
-```nim
-type GlobFlag = enum
-  gfNoEscape
-  gfPathName
-  gfPeriod
-  gfCaseFold
-  gfLeadingDir
+- **glob / pattern**: a string with wildcards such as `*.nim`.
+- **fnmatch()**: the C library function that matches a string against a glob.
+- **FNM_\* flags**: options of `fnmatch()`. Here they are the `GlobFlag` values.
+- **shim**: the small C file that maps the Nim flags to the system's `FNM_*` values.
 
-proc globMatch(pattern, text: string; flags: set[GlobFlag] = {}): bool
-proc match(pattern, text: string; flags: set[GlobFlag] = {}): bool
-proc parseGlobPatterns(patterns: string; separator: char = ','): seq[string]
-proc globMatchAny(
-  patterns: openArray[string];
-  text: string;
-  flags: set[GlobFlag] = {}
-): bool
-proc supports(flag: GlobFlag): bool
-proc supportedFlags(): set[GlobFlag]
-```
+## Documents
 
-`gfCaseFold` and `gfLeadingDir` are common libc extensions, not portable POSIX guarantees. Use `supports()` before relying on them.
-
-## Tests
-
-Development commands are defined as tasks in `posixglob.nimble`. List them
-with `nimble tasks`.
-
-Run the full test suite:
-
-```sh
-nimble test
-```
-
-Run only the FreeBSD-derived compatibility table:
-
-```sh
-nimble testFreebsd
-```
-
-The large compatibility table in `tests/test_freebsd_cases.nim` is derived
-from the BSD-2-Clause FreeBSD libc regression test
-`tools/regression/lib/libc/gen/test-fnmatch.c` by Jilles Tjoelker.
-
-The normal package license is MIT. The test cases derived from FreeBSD keep their BSD notice in the test file header.
-
-## Development
-
-Build the release smoke binary:
-
-```sh
-nimble buildRelease
-```
-
-Generated files, including the Nim cache, are written under `build/`. The
-release smoke binary is `build/posixglob-basic`.
+| I want to... | Read |
+|---|---|
+| know what every proc, flag and default does | [Reference](docs/reference.md) |
+| fix a surprising result | [Troubleshooting and FAQ](docs/troubleshooting.md) |
+| know which Nim and systems are covered, and what was run | [Supported versions](docs/supported-versions.md) |
+| see what changed | [Changelog](CHANGELOG.md) |
+| report a vulnerability | [Security policy](SECURITY.md) |
+| contribute, run the tests, make a release | [Contributing](CONTRIBUTING.md) |
+| see which kind of page each document is | [Index](docs/README.md) |
 
 ## License
 
-MIT for the package code.
-
-The FreeBSD-derived test cases are BSD-2-Clause and are used only as test data.
-
-## Release
-
-Versioning is coordinated through:
-
-- `posixglob.nimble` package `version`
-- Git tags in the form `v0.1.6`
-
-Release checklist:
-
-```sh
-nimble test -y
-nimble buildRelease -y
-```
-
-On a `v*` tag push, Woodpecker CI:
-
-- runs the Nim test suite
-- builds the Linux release smoke binary
-- creates a GitHub Release and attaches `posixglob-basic-linux-amd64`
-
-Release publishing uses the GitHub credentials provided by Woodpecker's forge
-integration.
-
-Published artifacts:
-
-- Nim package source
-- Linux smoke binary attached to GitHub Releases
+MIT for the package code. The FreeBSD-derived test cases are BSD-2-Clause and are used only as test data (see `NOTICE`).

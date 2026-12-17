@@ -1,4 +1,5 @@
 import std/unittest
+import junit_support
 import posixglob
 
 suite "posixglob API":

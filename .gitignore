@@ -10,3 +10,5 @@ htmldocs/
 /tests/test_freebsd_cases
 /tests/all
 /examples/basic
+/tests/test_readme
+/tests/check_junit

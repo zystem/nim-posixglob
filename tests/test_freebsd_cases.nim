@@ -8,6 +8,7 @@
 # musl, BSD libc, and Apple libSystem via the posixglob Nim wrapper.
 
 import std/unittest
+import junit_support
 import posixglob
 
 type
