@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Governance, code of conduct, roadmap, architecture, security model, dependency, secrets, support and releasing documents; DCO sign-off check; clang static analyzer and `nimpretty` check in CI; release workflow writes an SBOM and attests the binary and the SBOM (not yet run for a tag).
 - CI moved from Woodpecker to GitHub Actions: tests, short fuzz on pull requests, weekly one-hour fuzz, release, OpenSSF Scorecard, Dependabot for Actions. Renovate configuration removed.
 - Fuzz target `fuzz/fuzz_globmatch.nim` (libFuzzer, clang, ASan and UBSan) with a seed corpus and `tools/fuzz.py`.
 - Test results are written as JUnit XML (`build/junit/`) and checked after the run.

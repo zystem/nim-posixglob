@@ -12,7 +12,8 @@ import junit_support
 import posixglob
 
 type
-  Case = tuple[pattern: string, text: string, flags: set[GlobFlag], expected: bool]
+  Case = tuple[pattern: string, text: string, flags: set[GlobFlag],
+      expected: bool]
   OptionalCase = tuple[
     pattern: string,
     text: string,
@@ -41,19 +42,28 @@ let coreCases: seq[Case] = @[
     (pattern: "*a*bc", text: "qaqbqbc", flags: {}, expected: true),
     (pattern: "*a*bb", text: "qaqbqbbq", flags: {}, expected: false),
     (pattern: "*a*bc", text: "qaqbqbcq", flags: {}, expected: false),
-    (pattern: "*a*a*a*a*a*a*a*a*a*a*", text: "aaaaaaaaa", flags: {}, expected: false),
-    (pattern: "*a*a*a*a*a*a*a*a*a*a*", text: "aaaaaaaaaa", flags: {}, expected: true),
-    (pattern: "*a*a*a*a*a*a*a*a*a*a*", text: "aaaaaaaaaaa", flags: {}, expected: true),
-    (pattern: ".*.*.*.*.*.*.*.*.*.*", text: ".........", flags: {}, expected: false),
-    (pattern: ".*.*.*.*.*.*.*.*.*.*", text: "..........", flags: {}, expected: true),
-    (pattern: ".*.*.*.*.*.*.*.*.*.*", text: "...........", flags: {}, expected: true),
-    (pattern: "*?*?*?*?*?*?*?*?*?*?*", text: "123456789", flags: {}, expected: false),
+    (pattern: "*a*a*a*a*a*a*a*a*a*a*", text: "aaaaaaaaa", flags: {},
+        expected: false),
+    (pattern: "*a*a*a*a*a*a*a*a*a*a*", text: "aaaaaaaaaa", flags: {},
+        expected: true),
+    (pattern: "*a*a*a*a*a*a*a*a*a*a*", text: "aaaaaaaaaaa", flags: {},
+        expected: true),
+    (pattern: ".*.*.*.*.*.*.*.*.*.*", text: ".........", flags: {},
+        expected: false),
+    (pattern: ".*.*.*.*.*.*.*.*.*.*", text: "..........", flags: {},
+        expected: true),
+    (pattern: ".*.*.*.*.*.*.*.*.*.*", text: "...........", flags: {},
+        expected: true),
+    (pattern: "*?*?*?*?*?*?*?*?*?*?*", text: "123456789", flags: {},
+        expected: false),
     (pattern: "??????????*", text: "123456789", flags: {}, expected: false),
     (pattern: "*??????????", text: "123456789", flags: {}, expected: false),
-    (pattern: "*?*?*?*?*?*?*?*?*?*?*", text: "1234567890", flags: {}, expected: true),
+    (pattern: "*?*?*?*?*?*?*?*?*?*?*", text: "1234567890", flags: {},
+        expected: true),
     (pattern: "??????????*", text: "1234567890", flags: {}, expected: true),
     (pattern: "*??????????", text: "1234567890", flags: {}, expected: true),
-    (pattern: "*?*?*?*?*?*?*?*?*?*?*", text: "12345678901", flags: {}, expected: true),
+    (pattern: "*?*?*?*?*?*?*?*?*?*?*", text: "12345678901", flags: {},
+        expected: true),
     (pattern: "??????????*", text: "12345678901", flags: {}, expected: true),
     (pattern: "*??????????", text: "12345678901", flags: {}, expected: true),
     (pattern: "[x]", text: "x", flags: {}, expected: true),
@@ -140,28 +150,47 @@ let coreCases: seq[Case] = @[
     (pattern: "a*b/*", text: "abbb/.x", flags: {gfPathName}, expected: true),
     (pattern: "*", text: "a/a", flags: {gfPathName}, expected: false),
     (pattern: "*/*", text: "a/a/a", flags: {gfPathName}, expected: false),
-    (pattern: "b/*", text: "b/.x", flags: {gfPathName, gfPeriod}, expected: false),
-    (pattern: "b*/*", text: "a/.x", flags: {gfPathName, gfPeriod}, expected: false),
-    (pattern: "b/.*", text: "b/.x", flags: {gfPathName, gfPeriod}, expected: true),
-    (pattern: "b*/.*", text: "b/.x", flags: {gfPathName, gfPeriod}, expected: true),
-    (pattern: "a*b/*", text: "abbb/.x", flags: {gfPathName, gfPeriod}, expected: false)
+    (pattern: "b/*", text: "b/.x", flags: {gfPathName, gfPeriod},
+        expected: false),
+    (pattern: "b*/*", text: "a/.x", flags: {gfPathName, gfPeriod},
+        expected: false),
+    (pattern: "b/.*", text: "b/.x", flags: {gfPathName, gfPeriod},
+        expected: true),
+    (pattern: "b*/.*", text: "b/.x", flags: {gfPathName, gfPeriod},
+        expected: true),
+    (pattern: "a*b/*", text: "abbb/.x", flags: {gfPathName, gfPeriod},
+        expected: false)
 ]
 
 let optionalCases: seq[OptionalCase] = @[
-    (pattern: "a", text: "A", flags: {gfCaseFold}, expected: true, required: gfCaseFold),
-    (pattern: "A", text: "a", flags: {gfCaseFold}, expected: true, required: gfCaseFold),
-    (pattern: "[a]", text: "A", flags: {gfCaseFold}, expected: true, required: gfCaseFold),
-    (pattern: "[A]", text: "a", flags: {gfCaseFold}, expected: true, required: gfCaseFold),
-    (pattern: "a", text: "b", flags: {gfCaseFold}, expected: false, required: gfCaseFold),
-    (pattern: "a", text: "a/b", flags: {gfPathName}, expected: false, required: gfPathName),
-    (pattern: "*", text: "a/b", flags: {gfPathName}, expected: false, required: gfPathName),
-    (pattern: "*b", text: "a/b", flags: {gfPathName}, expected: false, required: gfPathName),
-    (pattern: "a", text: "a/b", flags: {gfPathName, gfLeadingDir}, expected: true, required: gfLeadingDir),
-    (pattern: "*", text: "a/b", flags: {gfPathName, gfLeadingDir}, expected: true, required: gfLeadingDir),
-    (pattern: "*", text: ".a/b", flags: {gfPathName, gfLeadingDir}, expected: true, required: gfLeadingDir),
-    (pattern: "*a", text: ".a/b", flags: {gfPathName, gfLeadingDir}, expected: true, required: gfLeadingDir),
-    (pattern: "*", text: ".a/b", flags: {gfPathName, gfPeriod, gfLeadingDir}, expected: false, required: gfLeadingDir),
-    (pattern: "*a", text: ".a/b", flags: {gfPathName, gfPeriod, gfLeadingDir}, expected: false, required: gfLeadingDir)
+    (pattern: "a", text: "A", flags: {gfCaseFold}, expected: true,
+        required: gfCaseFold),
+    (pattern: "A", text: "a", flags: {gfCaseFold}, expected: true,
+        required: gfCaseFold),
+    (pattern: "[a]", text: "A", flags: {gfCaseFold}, expected: true,
+        required: gfCaseFold),
+    (pattern: "[A]", text: "a", flags: {gfCaseFold}, expected: true,
+        required: gfCaseFold),
+    (pattern: "a", text: "b", flags: {gfCaseFold}, expected: false,
+        required: gfCaseFold),
+    (pattern: "a", text: "a/b", flags: {gfPathName}, expected: false,
+        required: gfPathName),
+    (pattern: "*", text: "a/b", flags: {gfPathName}, expected: false,
+        required: gfPathName),
+    (pattern: "*b", text: "a/b", flags: {gfPathName}, expected: false,
+        required: gfPathName),
+    (pattern: "a", text: "a/b", flags: {gfPathName, gfLeadingDir},
+        expected: true, required: gfLeadingDir),
+    (pattern: "*", text: "a/b", flags: {gfPathName, gfLeadingDir},
+        expected: true, required: gfLeadingDir),
+    (pattern: "*", text: ".a/b", flags: {gfPathName, gfLeadingDir},
+        expected: true, required: gfLeadingDir),
+    (pattern: "*a", text: ".a/b", flags: {gfPathName, gfLeadingDir},
+        expected: true, required: gfLeadingDir),
+    (pattern: "*", text: ".a/b", flags: {gfPathName, gfPeriod, gfLeadingDir},
+        expected: false, required: gfLeadingDir),
+    (pattern: "*a", text: ".a/b", flags: {gfPathName, gfPeriod, gfLeadingDir},
+        expected: false, required: gfLeadingDir)
 ]
 
 proc flagNames(flags: set[GlobFlag]): string =
@@ -175,7 +204,8 @@ proc flagNames(flags: set[GlobFlag]): string =
       first = false
   result.add("}")
 
-proc printFailure(i: int; pattern, text: string; flags: set[GlobFlag]; expected, actual: bool) =
+proc printFailure(i: int; pattern, text: string; flags: set[GlobFlag]; expected,
+    actual: bool) =
   echo "failed case ", i
   echo "  pattern:  ", pattern.repr
   echo "  text:     ", text.repr

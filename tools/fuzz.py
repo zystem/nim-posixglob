@@ -85,7 +85,8 @@ def main():
     if ok:
         crashes = ROOT / "fuzz" / "crashes"
         crashes.mkdir(exist_ok=True)
-        saved = sorted(p for p in crashes.iterdir() if p.is_file())
+        saved = sorted(p for p in crashes.iterdir()
+                       if p.is_file() and not p.name.startswith("."))
         seeds = sorted((ROOT / "fuzz" / "corpus").iterdir())
         for name, files in (("replay seed corpus", seeds), ("replay saved crashes", saved)):
             bad = replay(files)

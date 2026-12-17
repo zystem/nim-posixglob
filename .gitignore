@@ -12,3 +12,4 @@ htmldocs/
 /examples/basic
 /tests/test_readme
 /tests/check_junit
+__pycache__/

@@ -15,7 +15,8 @@ proc readmeOutput(): string =
 suite "README":
   test "the try-it output is what the program prints":
     createDir("build")
-    let p = startProcess("nim", args = ["c", "-r", "--hints:off", "--verbosity:0",
+    let p = startProcess("nim", args = ["c", "-r", "--hints:off",
+      "--verbosity:0",
       "--nimcache:build/nimcache/readme", "--path:src", "examples/basic.nim"],
       options = {poUsePath, poStdErrToStdOut})
     let output = p.outputStream.readAll()
