@@ -17,7 +17,8 @@ proc LLVMFuzzerInitialize(argc: ptr cint, argv: pointer): cint {.exportc.} =
   NimMain()
   0
 
-proc LLVMFuzzerTestOneInput(data: ptr UncheckedArray[byte], size: csize_t): cint {.exportc.} =
+proc LLVMFuzzerTestOneInput(data: ptr UncheckedArray[byte],
+    size: csize_t): cint {.exportc.} =
   if size < 1:
     return 0
   var flags: set[GlobFlag]

@@ -106,7 +106,10 @@ doAssert globMatchAny(patterns, "ops-tool")
 | know which Nim and systems are covered, and what was run | [Supported versions](docs/supported-versions.md) |
 | see what changed | [Changelog](CHANGELOG.md) |
 | report a vulnerability | [Security policy](SECURITY.md) |
-| contribute, run the tests, make a release | [Contributing](CONTRIBUTING.md) |
+| contribute and run the tests | [Contributing](CONTRIBUTING.md), [Governance](GOVERNANCE.md) |
+| understand the design and the security model | [Architecture](docs/architecture.md), [Security](docs/security.md), [Roadmap](docs/roadmap.md) |
+| make or verify a release | [Releasing](docs/releasing.md), [Support](docs/support.md) |
+| see how dependencies and secrets are handled | [Dependencies](docs/dependencies.md), [Secrets](docs/secrets.md) |
 | see which kind of page each document is | [Index](docs/README.md) |
 
 ## License

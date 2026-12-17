@@ -1,6 +1,17 @@
 # Contributing
 
+Be kind: see the [code of conduct](CODE_OF_CONDUCT.md). Roles and decisions: [GOVERNANCE.md](GOVERNANCE.md).
+
 Scope: this package is a thin wrapper of the system `fnmatch()`. Extensions (`**`, braces, extglob) are out of scope.
+
+## Requirements for an acceptable contribution
+
+- The change is in scope (see [the roadmap](docs/roadmap.md)) and comes as a pull request from a branch.
+- Every commit is signed off (`git commit -s`): you assert the [Developer Certificate of Origin](https://developercertificate.org/), that you have the right to contribute the change under the MIT licence. CI fails a pull request whose commits lack `Signed-off-by:` (`tools/check_signoff.py`; `dependabot[bot]` is exempt).
+- **Coding standard:** Nim code is formatted by `nimpretty` and checked by CI (`python3 -I tools/static.py`); the C shim must pass the clang static analyzer. Keep the style of the surrounding code. A finding is fixed, never suppressed.
+- **Tests:** a major new function or behaviour comes with a test in the same change (automated, in `tests/`); a bug fix comes with a regression test. A test is never skipped or loosened to get green.
+- Documents stay true: a new proc, flag or behaviour needs its line in `docs/reference.md`.
+- Security reports go through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Build and test
 
@@ -13,8 +24,6 @@ It compiles and runs all tests, writes JUnit XML to `build/junit/all.xml`, and c
 Fuzzing: `python3 -I tools/fuzz.py --seconds 60` builds the libFuzzer target `fuzz/fuzz_globmatch.nim` with clang, replays `fuzz/corpus/` and `fuzz/crashes/`, fuzzes, and writes `build/junit/fuzz.xml`. A crash it finds is mended in the code and its input is copied into `fuzz/crashes/` as a regression case. CI runs a short fuzz on every pull request; `fuzz-long.yml` runs one hour every week.
 
 Other tasks: `nimble testBasic`, `nimble testFreebsd`, `nimble buildRelease` (`nimble tasks` lists them).
-
-A new proc, flag or behaviour needs its line in `docs/reference.md` and a test in the same change.
 
 ## Release
 
