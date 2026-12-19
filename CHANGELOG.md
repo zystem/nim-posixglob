@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- The SBOM has a `serialNumber` (derived from the tag and the commit), which the attest action needs; `tools/static.py` checks it. The first release run, for `v0.1.7`, failed on this at the SBOM attestation step.
-## 0.1.7 (2026-12-17)
+## 0.1.7 (2026-12-19)
 
+- The SBOM has a `serialNumber` (derived from the tag and the commit), which the attest action needs; `tools/static.py` checks it. The first release run, for `v0.1.7` on `67a62b7`, failed on this at the SBOM attestation step; the tag was moved to the fixed commit.
 - The C shim is built with `-fstack-protector-strong` and, when optimizing, `_FORTIFY_SOURCE=2`. OpenSSF Best Practices and Scorecard badges in the README.
 - Governance, code of conduct, roadmap, architecture, security model, dependency, secrets, support and releasing documents; DCO sign-off check; clang static analyzer and `nimpretty` check in CI; release workflow writes an SBOM and attests the binary and the SBOM.
 - CI moved from Woodpecker to GitHub Actions: tests, short fuzz on pull requests, weekly one-hour fuzz, release, OpenSSF Scorecard, Dependabot for Actions. Renovate configuration removed.
