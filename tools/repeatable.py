@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Repeatable build check: the release smoke binary, built three times, has one SHA-256.
 
-The builds use the command of `nimble buildRelease` (`nim c -d:release`), each with its own
-empty nimcache: twice from this tree, once from a copy of `src`, `examples` and the nimble
+The builds use the command of `nimble buildRelease` (`nim c -d:release --passL:-s`; keep the
+two in step), each with its own empty nimcache: twice from this tree, once from a copy of `src`, `examples` and the nimble
 file in another folder (a path must not get into the file). The nimble file is part of the
 copy because Nim takes the package name from it and puts a hash of it into the symbol names
-that stay in the binary: a copy without it has another SHA-256 (seen on 2026-12-19). Writes build/junit/repeatable.xml. Exit 0 only
+that stay in the binary: a copy without it has another SHA-256 (seen on 2026-12-19). `-s`
+strips those names: on Nim 2.2.4 they also hold the path from the project folder to the Nim
+library, so without `-s` a build in another folder has another SHA-256 (seen in CI on
+2026-12-19; Nim 2.4.0 does not have this). Writes build/junit/repeatable.xml. Exit 0 only
 if the three SHA-256 are equal. The compiler is the one on PATH; its version is printed."""
 import hashlib
 import pathlib
@@ -23,7 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def build(tree, work, name):
     out = work / name
     r = subprocess.run(
-        ["nim", "c", "-d:release", "--hints:off", "--warnings:off",
+        ["nim", "c", "-d:release", "--passL:-s", "--hints:off", "--warnings:off",
          f"--nimcache:{work / (name + '-cache')}", "--path:src", f"--out:{out}",
          "examples/basic.nim"],
         cwd=tree, capture_output=True, text=True)
