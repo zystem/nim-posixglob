@@ -5,6 +5,7 @@ The package has no runtime dependency; the build tools are listed as such."""
 import json
 import pathlib
 import sys
+import uuid
 
 
 def main():
@@ -15,6 +16,11 @@ def main():
     bom = {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
+        # actions/attest accepts a CycloneDX file only with a serialNumber.
+        # The number is derived from the tag and the commit, so the same
+        # release gives the same file.
+        "serialNumber": "urn:uuid:" + str(uuid.uuid5(
+            uuid.NAMESPACE_URL, f"https://github.com/zystem/nim-posixglob/{version}/{commit}")),
         "version": 1,
         "metadata": {
             "component": {

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The SBOM has a `serialNumber` (derived from the tag and the commit), which the attest action needs; `tools/static.py` checks it. The first release run, for `v0.1.7`, failed on this at the SBOM attestation step.
 ## 0.1.7 (2026-12-17)
 
 - The C shim is built with `-fstack-protector-strong` and, when optimizing, `_FORTIFY_SOURCE=2`. OpenSSF Best Practices and Scorecard badges in the README.
