@@ -23,6 +23,8 @@ It compiles and runs all tests, writes JUnit XML to `build/junit/all.xml`, and c
 
 Fuzzing: `python3 -I tools/fuzz.py --seconds 60` builds the libFuzzer target `fuzz/fuzz_globmatch.nim` with clang, replays `fuzz/corpus/` and `fuzz/crashes/`, fuzzes, and writes `build/junit/fuzz.xml`. A crash it finds is mended in the code and its input is copied into `fuzz/crashes/` as a regression case. CI runs a short fuzz on every pull request; `fuzz-long.yml` runs one hour every week.
 
+Repeatable build: `python3 -I tools/repeatable.py` builds the release smoke binary three times (twice from this tree, once from a copy in another folder) and fails if the SHA-256 differs; it writes `build/junit/repeatable.xml`. CI runs it in the `test` job.
+
 Other tasks: `nimble testBasic`, `nimble testFreebsd`, `nimble buildRelease` (`nimble tasks` lists them).
 
 ## Release

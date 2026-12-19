@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tools/repeatable.py` builds the release smoke binary three times (twice from this tree, once from a copy in another folder) and fails if the SHA-256 differs; CI runs it. Nim puts a hash of the package name (from the nimble file) into the symbol names that stay in the binary, so the copy must carry `posixglob.nimble`.
 - A release carries the provenance bundle as an asset, `posixglob-basic-linux-amd64.intoto.jsonl` (`tools/release_assets.py`, the same step as in the other projects); the OpenSSF Scorecard check Signed-Releases looks for it. Not run for a release yet.
 ## 0.1.7 (2026-12-19)
 
