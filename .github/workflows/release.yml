@@ -28,14 +28,18 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
           COMMIT: ${{ github.sha }}
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: build/posixglob-basic-linux-amd64
       - uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
         with:
           subject-path: build/posixglob-basic-linux-amd64
           sbom-path: build/sbom.cdx.json
-      - run: gh release create "$TAG" build/posixglob-basic-linux-amd64 build/sbom.cdx.json LICENSE NOTICE --title "$TAG" --generate-notes --verify-tag
+      - run: python3 -I tools/release_assets.py bundle build/posixglob-basic-linux-amd64 "$ATTEST_BUNDLE"
+        env:
+          ATTEST_BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+      - run: gh release create "$TAG" build/posixglob-basic-linux-amd64 build/sbom.cdx.json build/posixglob-basic-linux-amd64.intoto.jsonl LICENSE NOTICE --title "$TAG" --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}

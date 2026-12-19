@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A release carries the provenance bundle as an asset, `posixglob-basic-linux-amd64.intoto.jsonl` (`tools/release_assets.py`, the same step as in the other projects); the OpenSSF Scorecard check Signed-Releases looks for it. Not run for a release yet.
 ## 0.1.7 (2026-12-19)
 
 - The SBOM has a `serialNumber` (derived from the tag and the commit), which the attest action needs; `tools/static.py` checks it. The first release run, for `v0.1.7` on `67a62b7`, failed on this at the SBOM attestation step; the tag was moved to the fixed commit.

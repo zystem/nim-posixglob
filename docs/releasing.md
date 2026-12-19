@@ -8,7 +8,7 @@ How-to page. State on 2026-12-19: the release workflow described here ran for th
 2. Merge to `main` with green checks.
 3. Tag `vX.Y.Z` on that commit and push the tag. A release is made only after the owner says so.
 
-On a `v*` tag `release.yml`: runs the tests, builds the smoke binary, writes a CycloneDX software bill of materials (`tools/sbom.py`), attests the binary and the SBOM with GitHub artifact attestations, and creates the GitHub Release with the binary, `sbom.cdx.json`, `LICENSE` and `NOTICE`. The release identifier is the tag; every asset is named after it or attached to its release.
+On a `v*` tag `release.yml`: runs the tests, builds the smoke binary, writes a CycloneDX software bill of materials (`tools/sbom.py`), attests the binary and the SBOM with GitHub artifact attestations, and creates the GitHub Release with the binary, `sbom.cdx.json`, the provenance bundle `posixglob-basic-linux-amd64.intoto.jsonl` (a Sigstore bundle; the OpenSSF Scorecard check Signed-Releases looks for a file with that ending), `LICENSE` and `NOTICE`. The bundle is an asset from release 0.1.8 (not run yet); for `v0.1.7` it was uploaded by hand on 2026-12-19: the file from `gh attestation download`, which holds the three attestations of that binary (the SBOM, and the provenance of the first and of the second run). The release identifier is the tag; every asset is named after it or attached to its release.
 
 ## Verify a release (a user)
 
