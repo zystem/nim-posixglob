@@ -18,6 +18,7 @@ git push origin vX.Y.Z
 ```
 
 4. Check that GitHub shows "Verified" on the tag (the public key is a signing key of the maintainer's account).
+5. The workflow `.github/workflows/release.yml` starts on the tag: it runs CI, then the shared workflow `release-library.yml` of [zystem/ci](https://github.com/zystem/ci) (pinned by hash) fails unless the tag is annotated, SSH-signed by a key of `docs/allowed_signers` and on the default branch, and makes the GitHub release with the notes of `CHANGELOG.md` and **no files**. This workflow is **not run** on a real release of this repository yet (it ran on zystem/ci v0.1.0 and v0.1.1); after the next release check that the release page exists and has no assets.
 
 No GitHub Release object with files is made.
 
