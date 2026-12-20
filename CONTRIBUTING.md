@@ -23,10 +23,8 @@ It compiles and runs all tests, writes JUnit XML to `build/junit/all.xml`, and c
 
 Fuzzing: `python3 -I tools/fuzz.py --seconds 60 --corpus build/fuzz-corpus --crashes build/fuzz-crashes --junit build/junit/fuzz.xml` (the same flags in every repository) builds the libFuzzer target `fuzz/fuzz_globmatch.nim` with clang, replays `fuzz/corpus/` and `fuzz/crashes/`, fuzzes with the corpus in `--corpus` (seeded from `fuzz/corpus/` when empty, merged at the end), and writes `build/junit/fuzz.xml` with one case per target (`seconds_requested`, `seconds_measured`, `execs`, `corpus_files`). It exits 0 only when nothing failed and the run measured at least 90 % of the seconds asked. A crash it finds goes to `--crashes`; it is mended in the code and its input is copied into `fuzz/crashes/` as a regression case. CI runs a short fuzz on every pull request; `fuzz-long.yml` runs one hour every week, until the long run moves to Buildbot.
 
-Repeatable build: `python3 -I tools/repeatable.py` builds the release smoke binary three times (twice from this tree, once from a copy in another folder) and fails if the SHA-256 differs; it writes `build/junit/repeatable.xml`. CI runs it in the `test` job.
-
-Other tasks: `nimble testBasic`, `nimble testFreebsd`, `nimble buildRelease` (`nimble tasks` lists them).
+Other tasks: `nimble testBasic`, `nimble testFreebsd` (`nimble tasks` lists them).
 
 ## Release
 
-The version is in `posixglob.nimble` and the tag is `v<version>`. A release is made only by the owner. On a `v*` tag the GitHub Actions workflow `release.yml` runs the tests, builds the smoke binary and creates the GitHub Release.
+The version is in `posixglob.nimble` and the tag is `v<version>`. A release is made only by the owner (or the second maintainer, with the owner's yes): a git tag signed with an SSH key, nothing else; the steps are in [docs/releasing.md](docs/releasing.md).

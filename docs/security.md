@@ -31,6 +31,6 @@ Explanation page. What you can and cannot expect, the threats considered, and wh
 | The wrapper returns what `fnmatch()` returns | the shim passes the strings and mapped flags and returns the result; tests compare a table derived from the FreeBSD libc regression test |
 | The wrapper does not corrupt memory on any input | the input is passed as `cstring` of a Nim string (always NUL-terminated); the fuzz target runs millions of inputs under ASan and UBSan with no finding (9.7 million runs on 2026-12-17) |
 | The documents are true | a test runs the README try-it program and compares its output |
-| A release is what the source built | the release workflow builds from the tag, attests the build and the SBOM (see [releasing](releasing.md); run for the tag v0.1.7 on 2026-12-19) |
+| A release is what the maintainer tagged | a release is a git tag signed with the maintainer's SSH key; a user checks it with `git tag -v` (see [releasing](releasing.md) and [SECURITY.md](../SECURITY.md#verifying-a-release)); the library is source only, so there is no file to build or sign |
 
 Secure design principles that apply: least privilege (read-only CI token, no network, no files), economy of mechanism (about 100 lines of Nim and 70 of C), fail-safe defaults (an invalid pattern gives `false`), open design (all in the repository).

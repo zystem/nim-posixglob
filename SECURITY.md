@@ -17,6 +17,17 @@ Include the version, the system (libc), the pattern and the text. Expect a first
 3. The fix is released as a new tag within 60 days of the report (earlier for a critical finding). The reporter may publish after the release or after 90 days, whichever is first.
 4. The advisory is published with the fixed version, and the reporter is credited unless they ask not to be.
 
+## Verifying a release
+
+Release tags are signed with the maintainer's SSH key (`git tag -s`), from `v0.1.8`; the tags `v0.1.0` to `v0.1.7` are not signed (no signed release has been made yet: this section is **not run**). The library is distributed as source: a tag is the release, and there is no binary to sign. The public key is in [docs/allowed_signers](docs/allowed_signers) (key type ed25519, fingerprint `SHA256:lW4afK66UsIcTD4xXiwz2vutEsLvEYqYk+pTx+MuPHo`) and in the maintainer's GitHub account (Settings → SSH and GPG keys, as a signing key), so GitHub shows "Verified" on the tag. To check one yourself:
+
+```
+git clone https://github.com/zystem/nim-posixglob && cd nim-posixglob
+git -c gpg.ssh.allowedSignersFile=docs/allowed_signers tag -v vX.Y.Z
+```
+
+The output must say `Good "git" signature` and show the fingerprint above; compare the fingerprint with the one on the maintainer's GitHub profile, since the file in the repository is only as trustworthy as the repository. A change of the key is announced in the release notes and made in a commit that the previous key signed.
+
 ## Published vulnerability data
 
 Fixed vulnerabilities are published as GitHub security advisories: <https://github.com/zystem/nim-posixglob/security/advisories>. None has been published so far (2026-12-17).
