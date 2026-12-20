@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and run the fuzz targets (clang + libFuzzer), write JUnit XML.
 
-Usage: tools/fuzz.py --seconds N --corpus DIR --crashes DIR --junit FILE
+Usage: tools/fuzz.py --seconds N --corpus DIR --crashes DIR [--cache DIR] --junit FILE
 
 The same contract in every repository. For each target (one: globmatch):
   - DIR/<target>/ of --corpus holds the corpus that outlives the run. When it is
@@ -10,6 +10,10 @@ The same contract in every repository. For each target (one: globmatch):
   - DIR/<target>/ of --crashes gets every failing input.
   - The seed corpus and the saved crashes of the repository (fuzz/crashes/) are
     replayed first; they must pass.
+  - --cache DIR (optional, default build/fuzz-cache) is a folder that outlives the run but
+    may be wiped at any time: the Nim compiler cache of each target lives in DIR/nimcache/<target>/,
+    nothing else (the package has no dependencies to fetch). A wiped cache only makes the next
+    run slower. Nothing is put into --corpus or HOME.
   - The JUnit file has one test case per target, with the properties
     seconds_requested, seconds_measured, execs and corpus_files. A crash is a
     failure; a target that did not run is an error.
@@ -54,10 +58,10 @@ def check_mmap_rnd_bits():
     return True
 
 
-def build(source, binary):
+def build(source, binary, nimcache):
     out = run([
         "nim", "c", "--cc:clang", "--noMain:on", "--mm:orc", "-d:useMalloc",
-        "-d:danger", "--panics:on", "--nimcache:build/nimcache/fuzz",
+        "-d:danger", "--panics:on", f"--nimcache:{nimcache}",
         "--path:src",
         "--passC:-fsanitize=fuzzer-no-link,address,undefined -g",
         "--passL:-fsanitize=fuzzer,address,undefined",
@@ -80,7 +84,7 @@ def files_in(d):
     return sorted(p for p in d.iterdir() if p.is_file() and not p.name.startswith("."))
 
 
-def fuzz_target(name, source, binary, seconds, corpus_root, crashes_root):
+def fuzz_target(name, source, binary, seconds, corpus_root, crashes_root, cache_root):
     """Returns (failure text or None, error text or None, execs, measured, corpus_files)."""
     corpus = corpus_root / name
     crashes = crashes_root / name
@@ -91,7 +95,9 @@ def fuzz_target(name, source, binary, seconds, corpus_root, crashes_root):
         for f in files_in(seeds_dir):
             shutil.copy(f, corpus / f.name)
 
-    ok, log = build(source, binary)
+    nimcache = cache_root / "nimcache" / name
+    nimcache.mkdir(parents=True, exist_ok=True)
+    ok, log = build(source, binary, nimcache)
     if not ok:
         return None, "build failed:\n" + log[-4000:], 0, 0, 0
 
@@ -150,6 +156,8 @@ def main():
     ap.add_argument("--seconds", type=int, required=True)
     ap.add_argument("--corpus", required=True, help="folder that outlives the run")
     ap.add_argument("--crashes", required=True, help="folder for failing inputs")
+    ap.add_argument("--cache", default=str(BUILD / "fuzz-cache"),
+                    help="folder that outlives the run and may be wiped (compiler caches only)")
     ap.add_argument("--junit", required=True)
     a = ap.parse_args()
     if a.seconds < 1:
@@ -159,14 +167,16 @@ def main():
     BUILD.mkdir(exist_ok=True)
     corpus_root = pathlib.Path(a.corpus).resolve()
     crashes_root = pathlib.Path(a.crashes).resolve()
+    cache_root = pathlib.Path(a.cache).resolve()
     corpus_root.mkdir(parents=True, exist_ok=True)
     crashes_root.mkdir(parents=True, exist_ok=True)
+    cache_root.mkdir(parents=True, exist_ok=True)
 
     share = max(1, a.seconds // len(TARGETS))
     results = []
     for name, (source, binary) in TARGETS.items():
         failure, error, execs, measured, files = fuzz_target(
-            name, source, binary, share, corpus_root, crashes_root)
+            name, source, binary, share, corpus_root, crashes_root, cache_root)
         if not failure and not error and measured < MIN_SHARE * share:
             failure = f"measured {measured} s of {share} s asked: less than {MIN_SHARE:.0%}"
         results.append({"name": name, "failure": failure, "error": error, "execs": execs,
