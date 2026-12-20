@@ -1,7 +1,9 @@
 ## Runs the README try-it program and compares what it prints with the
 ## output block that the README shows (between the two marker lines).
 import std/[unittest, os, osproc, strutils, streams]
-import junit_support
+{.warning[UnusedImport]: off.}
+import junit_support # only for its side effect: the JUnit result file
+{.warning[UnusedImport]: on.}
 
 proc readmeOutput(): string =
   let readme = readFile("README.md")

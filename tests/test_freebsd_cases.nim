@@ -8,7 +8,9 @@
 # musl, BSD libc, and Apple libSystem via the posixglob Nim wrapper.
 
 import std/unittest
-import junit_support
+{.warning[UnusedImport]: off.}
+import junit_support # only for its side effect: the JUnit result file
+{.warning[UnusedImport]: on.}
 import posixglob
 
 type
