@@ -24,6 +24,11 @@ def main():
              "src/posixglob/fnmatch_shim.c", "-o", "/dev/null"])
     cases.append(("clang static analyzer: fnmatch_shim.c",
                   None if r.returncode == 0 else r.stdout + r.stderr))
+    for cc in ("clang", "gcc"):
+        r = run([cc, "-std=c11", "-fsyntax-only", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
+                 "-Wshadow", "-Wconversion", "src/posixglob/fnmatch_shim.c"])
+        cases.append((f"{cc} -Wall -Wextra -Wpedantic -Werror: fnmatch_shim.c",
+                      None if r.returncode == 0 else r.stdout + r.stderr))
     files = sorted(p for d in ("src", "tests", "fuzz", "examples")
                    for p in (ROOT / d).rglob("*.nim"))
     for f in files:

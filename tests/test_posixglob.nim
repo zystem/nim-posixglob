@@ -1,5 +1,7 @@
 import std/unittest
-import junit_support
+{.warning[UnusedImport]: off.}
+import junit_support # only for its side effect: the JUnit result file
+{.warning[UnusedImport]: on.}
 import posixglob
 
 suite "posixglob API":
@@ -47,3 +49,27 @@ suite "posixglob API":
     check not globMatchAny(patterns, "repo-aa")
     check not globMatchAny(patterns, "prod-api")
     check not globMatch("dev-*,ops-*", "ops-tool")
+
+  test "every flag has a name and a platform answer":
+    let names = ["gfNoEscape", "gfPathName", "gfPeriod", "gfCaseFold", "gfLeadingDir"]
+    for flag in GlobFlag:
+      check $flag == names[ord(flag)]
+    for flag in GlobFlag:
+      check (flag in supportedFlags()) == supports(flag)
+
+  test "case folding and leading directory, where the platform has them":
+    if supports(gfCaseFold):
+      check globMatch("*.NIM", "main.nim", {gfCaseFold})
+      check not globMatch("*.NIM", "main.nim")
+    if supports(gfLeadingDir):
+      check globMatch("src", "src/main.nim", {gfLeadingDir})
+      check not globMatch("src", "src/main.nim")
+
+  test "every flag at once is accepted":
+    check globMatch("a*", "ab", {gfNoEscape, gfPathName, gfPeriod})
+
+  test "an invalid pattern and empty lists give false":
+    check not globMatch("[", "a")
+    check not globMatch("[a", "a")
+    check not globMatchAny(newSeq[string](), "a")
+    check parseGlobPatterns(" , ,") == newSeq[string]()

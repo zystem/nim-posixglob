@@ -1,7 +1,7 @@
 ## Adds a JUnit XML formatter to std/unittest: the results of a test program
 ## are written to build/junit/<program name>.xml (or to the directory in the
 ## environment variable POSIXGLOB_JUNIT_DIR). Import it in every test program.
-import std/[unittest, os, streams]
+import std/[unittest, os, streams, exitprocs]
 
 var junitFormatter: JUnitOutputFormatter
 
@@ -18,6 +18,6 @@ proc installJunit() =
     quit("cannot open the JUnit result file in " & dir, 1)
   junitFormatter = newJUnitOutputFormatter(stream)
   addOutputFormatter(junitFormatter)
-  addQuitProc(closeJunit)
+  addExitProc(closeJunit)
 
 installJunit()
