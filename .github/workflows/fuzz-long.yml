@@ -20,7 +20,7 @@ jobs:
         with:
           nim-version: "2.2.4"
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-      - run: python3 -I tools/fuzz.py --seconds 3600 --corpus build/fuzz-corpus --crashes build/fuzz-crashes --junit build/junit/fuzz.xml
+      - run: python3 -I tools/fuzz.py --seconds 3600 --corpus build/fuzz-corpus --crashes build/fuzz-crashes --cache build/fuzz-cache --junit build/junit/fuzz.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
