@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.8 (2026-12-20)
 
 - A release is now only a git tag signed with the maintainer's SSH key (from 0.1.8): `release.yml`, the smoke binary, the SBOM, the attestations, `tools/sbom.py`, `tools/release_assets.py`, `tools/repeatable.py` and `nimble buildRelease` are removed, and the public key is in `docs/allowed_signers`. `v0.1.7` keeps its files.
 - `GOVERNANCE.md` names the second maintainer (`Juliesergienko`, write access) and has the table "If one maintainer cannot go on".

@@ -54,7 +54,7 @@ Next: [usage](#usage), then the [reference](docs/reference.md).
 | Nimble from a checkout | development and tests | `nimble install` in the checkout |
 | Source copy | not recommended | copy `src/posixglob.nim` and `src/posixglob/` together |
 
-Pin a version in your `.nimble` file (`requires "posixglob == 0.1.7"`); see [supported versions](docs/supported-versions.md).
+Pin a version in your `.nimble` file (`requires "posixglob == 0.1.8"`); see [supported versions](docs/supported-versions.md).
 
 ## Usage
 
