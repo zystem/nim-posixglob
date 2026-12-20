@@ -33,7 +33,7 @@ The project must be able to answer issues, accept changes and release a version 
 | create and close issues, label and answer | write access | either |
 | review and merge a pull request | write access; the checks pass (the ruleset on `main`) | either |
 | make a release | write access to push a tag; the steps in [docs/releasing.md](docs/releasing.md); the tag is signed with an SSH key | either; the tag is signed with the key of whoever makes it, and a second maintainer adds their own key to `docs/allowed_signers` in a pull request first |
-| update the dependencies | Dependabot opens the pull requests; merge them | either |
+| update the dependencies | Renovate opens the pull requests; merge them | either |
 | change the settings of the repository, the rulesets, the security settings, give or take access | admin | the owner only |
 | read private vulnerability reports | admin or security manager | the owner only; see [SECURITY.md](SECURITY.md) |
 

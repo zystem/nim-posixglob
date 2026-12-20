@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Developer Certificate of Origin check: every commit in BASE..HEAD must have a
-"Signed-off-by:" line. Commits by dependabot[bot] are exempt (a bot cannot
-assert the DCO; the maintainer who merges its pull request does).
+"Signed-off-by:" line. Commits by dependabot[bot] and renovate[bot] are exempt (a bot
+cannot assert the DCO; the maintainer who merges its pull request does).
 Usage: check_signoff.py BASE HEAD    Writes build/junit/signoff.xml.
 """
 import pathlib
@@ -32,7 +32,7 @@ def main():
             continue
         sha, author, body = rec.split("\x00", 2)
         name = f"{sha[:12]} {author}"
-        if author == "dependabot[bot]":
+        if author in ("dependabot[bot]", "renovate[bot]"):
             cases.append((name + " (bot, exempt)", None))
         elif re.search(r"^Signed-off-by: .+ <.+>$", body, re.M):
             cases.append((name, None))

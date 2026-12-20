@@ -7,7 +7,7 @@ Scope: this package is a thin wrapper of the system `fnmatch()`. Extensions (`**
 ## Requirements for an acceptable contribution
 
 - The change is in scope (see [the roadmap](docs/roadmap.md)) and comes as a pull request from a branch.
-- Every commit is signed off (`git commit -s`): you assert the [Developer Certificate of Origin](https://developercertificate.org/), that you have the right to contribute the change under the MIT licence. CI fails a pull request whose commits lack `Signed-off-by:` (`tools/check_signoff.py`; `dependabot[bot]` is exempt).
+- Every commit is signed off (`git commit -s`): you assert the [Developer Certificate of Origin](https://developercertificate.org/), that you have the right to contribute the change under the MIT licence. CI fails a pull request whose commits lack `Signed-off-by:` (`tools/check_signoff.py`; `dependabot[bot]` and `renovate[bot]` are exempt).
 - **Coding standard:** Nim code is formatted by `nimpretty` and checked by CI (`python3 -I tools/static.py`); the C shim must pass the clang static analyzer and compile without a warning under clang and gcc (`-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror`). Every Nim warning is an error in this repository (`nim.cfg`). Keep the style of the surrounding code. A finding is fixed, never suppressed.
 - **Tests:** a major new function or behaviour comes with a test in the same change (automated, in `tests/`); a bug fix comes with a regression test. A test is never skipped or loosened to get green.
 - Documents stay true: a new proc, flag or behaviour needs its line in `docs/reference.md`.
