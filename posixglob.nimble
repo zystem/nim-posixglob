@@ -10,14 +10,6 @@ installFiles  = @["LICENSE", "NOTICE"]
 requires "nim >= 1.6.0"
 
 # Tasks
-task buildRelease, "Build release smoke binary":
-  mkDir "build"
-  # --passL:-s strips the symbol table: on Nim 2.2.4 the names in it hold the path from the
-  # project folder to the Nim library, so the file would depend on where it was built.
-  # Keep the flags in step with tools/repeatable.py.
-  exec "nim c -d:release --passL:-s --nimcache:build/nimcache/release --path:src --out:build/posixglob-basic examples/basic.nim"
-  cpFile "build/posixglob-basic", "build/posixglob-basic-linux-amd64"
-
 task test, "Run all tests":
   mkDir "build"
   mkDir "build/nimcache"
