@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dependency updates move from Dependabot to Renovate (`renovate.json`; `.github/dependabot.yml` is removed). `tools/check_signoff.py` exempts `renovate[bot]` as it did `dependabot[bot]`.
 - Every Nim warning is an error in the code of this repository (`nim.cfg`: tests, fuzz target, example; the installed package is not affected). `tests/junit_support.nim` uses `addExitProc` (the old call was deprecated). `tools/static.py` compiles the C shim with `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror` under clang and gcc.
 - `tools/coverage.py` builds the tests with gcc and `--coverage`, reads gcov's JSON, and fails when a file under `src/` has less than 80 % of its lines run (2026-12-20: `src/posixglob.nim` 91.0 % on Nim 2.4.0 and 95.2 % on Nim 2.2.4, which CI uses; the C shim 100 %); CI runs it, and it writes `build/junit/coverage.xml`. New tests: flag names, the platform answer for each flag, case folding and leading directory where the platform has them, an invalid pattern, an empty list.
 - `tools/fuzz.py` takes the fifth flag of the contract, `--cache DIR` (optional, default `build/fuzz-cache`): the Nim compiler cache of each target lives in `DIR/nimcache/<target>/` and may be wiped at any time. CI and the weekly workflow pass it.

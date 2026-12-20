@@ -16,7 +16,7 @@ None. The package uses the Nim standard library and the system C library only.
 
 ## How dependencies are tracked
 
-Dependabot opens a pull request when a pinned action has a new release (`.github/dependabot.yml`). It does not read nimble; there is no Nim dependency to track. The `requires` line in `posixglob.nimble` is the machine-readable list.
+Renovate (the GitHub app, configured in `renovate.json`) opens a pull request on Mondays before 06:00 UTC when a pinned action has a new release, and keeps the actions pinned by commit hash (`helpers:pinGitHubActionDigests`); the maintainer merges it after the checks pass. Dependabot version updates are not used any more (it does not read nimble either; there is no Nim dependency to track, and Renovate found none in `posixglob.nimble`). GitHub's own vulnerability alerts and security updates stay on as a repository setting. The Nim version CI uses (`nim-version` in the workflows) is not tracked by Renovate: it is changed by hand. The `requires` line in `posixglob.nimble` is the machine-readable list.
 
 ## Policy for findings (vulnerabilities and licences)
 
