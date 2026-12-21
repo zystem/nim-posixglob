@@ -1,8 +1,8 @@
 name: Fuzz (long)
 
+# The weekly long run is on Buildbot now (Saturday 06:00 UTC, 3600 s, corpus kept on the
+# worker); this workflow stays for a run by hand.
 on:
-  schedule:
-    - cron: "23 3 * * 1"
   workflow_dispatch:
 
 permissions:
