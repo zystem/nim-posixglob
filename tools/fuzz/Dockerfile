@@ -1,7 +1,7 @@
 # The image of the short fuzz run on a pull request (zystem/ci fuzz-pr-libfuzzer.yml,
 # input `dockerfile`): clang with libFuzzer and Python 3, plus the Nim of CI. The
 # repository is mounted at /src by the workflow; nothing of it is copied in.
-FROM gcr.io/oss-fuzz-base/base-builder@sha256:5c9ca0aedf9137c79c36219a47904393c3a0dcfd9ac3ae0d6cefd47a69ce482b
+FROM gcr.io/oss-fuzz-base/base-builder@sha256:5c463d1f7beda285e90e62c08ac47735c4ac5032b566da2050c11e7bde28c00d
 
 # Nim for glibc, checked against the SHA-256 that nim-lang.org publishes
 # (nim-<version>-linux_x64.tar.xz.sha256). Renovate moves NIM_VERSION; NIM_SHA256 is
