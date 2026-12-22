@@ -6,7 +6,7 @@ Explanation page. What you can and cannot expect, the threats considered, and wh
 
 - Matching is done by the system `fnmatch()`. The package adds no matching code of its own.
 - No memory is kept between calls, no file, network or process is used.
-- A wrong or hostile pattern returns `false` or a normal result; it must not crash the program. The fuzz target checks this under AddressSanitizer and UndefinedBehaviorSanitizer on every pull request and weekly.
+- A wrong or hostile pattern returns `false` or a normal result; it must not crash the program. The fuzz target checks this under AddressSanitizer and UndefinedBehaviorSanitizer on every pull request (180 s) and weekly on Buildbot (3600 s, Saturday 06:00 UTC).
 
 ## What you cannot expect
 

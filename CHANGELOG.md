@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The weekly long fuzz run moves from GitHub to Buildbot (the user's own runner, with the corpus kept on the worker), after its first run through `tools/fuzz.py` passed on 2026-12-21: build 1, 3601 of 3600 s measured, 162,701,624 execs, 62 corpus files, no crash. `fuzz-long.yml` has no `schedule:` any more and stays for a run by hand (`workflow_dispatch`); the short run on every pull request stays.
 - Dependency updates move from Dependabot to Renovate (`renovate.json`; `.github/dependabot.yml` is removed).
 - `renovate.json` takes the shape shared with the other Nim projects (`config:best-practices`): the runner label `ubuntu-24.04` is kept, and the Nim version is tracked in the workflows (`nim-version:`) and in `tools/fuzz/Dockerfile` (one `ARG NIM_VERSION`), in one "Nim" pull request; `NIM_SHA256` is changed by hand in it.
 - The common workflows are not copied here any more: they are called from [zystem/ci](https://github.com/zystem/ci) v0.1.1 (`cb5dca8`, pinned by hash): `dco.yml` replaces the `signoff` job and `tools/check_signoff.py` (removed), `fuzz-pr-libfuzzer.yml` replaces the `fuzz` job (it runs `tools/fuzz.py` in the image of the new `tools/fuzz/Dockerfile`: clang, libFuzzer, Nim 2.2.4), `scorecard.yml` replaces the own Scorecard job, and the new `release.yml` calls `release-library.yml` on a tag `vX.Y.Z` (checks the signed tag and makes the release with no files). The check names of CI change to `fuzz / tools/fuzz.py` and `dco / Signed-off-by`. `release.yml` has not run on a real release yet.
