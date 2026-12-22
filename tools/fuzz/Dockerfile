@@ -5,7 +5,8 @@ FROM gcr.io/oss-fuzz-base/base-builder@sha256:5c9ca0aedf9137c79c36219a47904393c3
 
 # Nim for glibc, checked against the SHA-256 that nim-lang.org publishes
 # (nim-<version>-linux_x64.tar.xz.sha256). Renovate moves NIM_VERSION; NIM_SHA256 is
-# changed by hand in the same pull request (the build fails at `sha256sum -c` until it is).
+# written next to it by tools/nim_sha.py of zystem/renovatebot (the build fails at
+# `sha256sum -c` if the two do not match).
 ARG NIM_VERSION=2.2.4
 ARG NIM_SHA256=791802138aaf19c8579232c50b4998ce2ae2928b791127ce5b4ef3c7af53fb46
 RUN curl -sSfL -o /tmp/nim.tar.xz "https://nim-lang.org/download/nim-${NIM_VERSION}-linux_x64.tar.xz" \
