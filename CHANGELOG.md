@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The calls of the common workflows move from zystem/ci v0.1.1 to v0.1.2 (`39804df`, pinned by hash): the fuzz cache key is made by `tools/cache_key.py`, the short fuzz run sets `vm.mmap_rnd_bits=28`, the Scorecard artifact is `scorecard-results`. Not run: `release.yml` on a real tag.
 - The weekly long fuzz run moves from GitHub to Buildbot (the user's own runner, with the corpus kept on the worker), after its first run through `tools/fuzz.py` passed on 2026-12-21: build 1, 3601 of 3600 s measured, 162,701,624 execs, 62 corpus files, no crash. `fuzz-long.yml` has no `schedule:` any more and stays for a run by hand (`workflow_dispatch`); the short run on every pull request stays.
 - Dependency updates move from Dependabot to Renovate (`renovate.json`; `.github/dependabot.yml` is removed).
 - `renovate.json` takes the shape shared with the other Nim projects (`config:best-practices` and the preset `github>zystem/renovatebot:nim`): the runner label `ubuntu-24.04` is kept, and the Nim version is tracked in the workflows (`nim-version:`) and in `tools/fuzz/Dockerfile` (one `ARG NIM_VERSION`), in one "Nim" pull request; `NIM_SHA256` is written in it by the preset's `tools/nim_sha.py`. The own regex managers and rules are removed. Not run: the preset in a real Renovate run.
