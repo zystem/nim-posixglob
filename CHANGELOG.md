@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- CI has the job `nim-analyzer`: `tools/nim_analyzer.py` runs nim-analyzer 0.2.0 (image pinned by digest in `tools/nim-analyzer/Dockerfile`, tracked by Renovate) on `src/posixglob.nim`, keeps SARIF and JUnit XML in `build/nim-analyzer/`, uploads SARIF to code scanning and fails on a missing or unreadable result file, a failing case or any finding. Not run on GitHub yet; run locally on 2026-12-26: no finding. Not done yet: the job is not a required check of `main` (a setting, after the user's yes).
 - The calls of the common workflows move from zystem/ci v0.1.1 to v0.1.2 (`39804df`, pinned by hash): the fuzz cache key is made by `tools/cache_key.py`, the short fuzz run sets `vm.mmap_rnd_bits=28`, the Scorecard artifact is `scorecard-results`. Not run: `release.yml` on a real tag.
 - The weekly long fuzz run moves from GitHub to Buildbot (the user's own runner, with the corpus kept on the worker), after its first run through `tools/fuzz.py` passed on 2026-12-21: build 1, 3601 of 3600 s measured, 162,701,624 execs, 62 corpus files, no crash. `fuzz-long.yml` has no `schedule:` any more and stays for a run by hand (`workflow_dispatch`); the short run on every pull request stays.
 - Dependency updates move from Dependabot to Renovate (`renovate.json`; `.github/dependabot.yml` is removed).
