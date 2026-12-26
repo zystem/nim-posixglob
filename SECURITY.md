@@ -19,7 +19,7 @@ Include the version, the system (libc), the pattern and the text. Expect a first
 
 ## Verifying a release
 
-Release tags are signed with the maintainer's SSH key (`git tag -s`), from `v0.1.8`; the tags `v0.1.0` to `v0.1.7` are not signed (no signed release has been made yet: this section is **not run**). The library is distributed as source: a tag is the release, and there is no binary to sign. The public key is in [docs/allowed_signers](docs/allowed_signers) (key type ed25519, fingerprint `SHA256:lW4afK66UsIcTD4xXiwz2vutEsLvEYqYk+pTx+MuPHo`) and in the maintainer's GitHub account (Settings → SSH and GPG keys, as a signing key), so GitHub shows "Verified" on the tag. To check one yourself:
+Release tags are signed with the maintainer's SSH key (`git tag -s`), from `v0.1.8`; the tags `v0.1.0` to `v0.1.7` are not signed (`v0.1.8` is the first signed tag; checked on 2026-12-25 with the command below: `Good "git" signature` with the fingerprint printed here; `.github/workflows/release.yml` has not made a GitHub release from a tag yet: **not run**). The library is distributed as source: a tag is the release, and there is no binary to sign. The public key is in [docs/allowed_signers](docs/allowed_signers) (key type ed25519, fingerprint `SHA256:lW4afK66UsIcTD4xXiwz2vutEsLvEYqYk+pTx+MuPHo`) and in the maintainer's GitHub account (Settings → SSH and GPG keys, as a signing key), so GitHub shows "Verified" on the tag. To check one yourself:
 
 ```
 git clone https://github.com/zystem/nim-posixglob && cd nim-posixglob
