@@ -1,16 +1,13 @@
 # The image of the short fuzz run on a pull request (zystem/ci fuzz-pr-libfuzzer.yml,
-# input `dockerfile`): clang with libFuzzer and Python 3, plus the Nim of CI. The
+# input `dockerfile`): clang with libFuzzer and Python 3, plus a Nim compiler. The
 # repository is mounted at /src by the workflow; nothing of it is copied in.
-FROM gcr.io/oss-fuzz-base/base-builder@sha256:5c9ca0aedf9137c79c36219a47904393c3a0dcfd9ac3ae0d6cefd47a69ce482b
+#
+# The Nim comes from the owner's mirror of the official image, by digest, not from
+# nim-lang.org (that site answered 522 on 2026-12-25 and the build failed). Renovate
+# moves the tag and the digest together. This is Nim 2.4.x; the jobs `test` and `static`
+# still use the Nim of setup-nim-action (2.2.4), so the fuzz target is built with the newer one.
+FROM ghcr.io/zystem/nim-upstream:2.4.2@sha256:1ea3d38e4ac7d2ec0ea304c0f8ca923cdcbe3d94953dc93ccac5e3541e28ec73 AS nim
 
-# Nim for glibc, checked against the SHA-256 that nim-lang.org publishes
-# (nim-<version>-linux_x64.tar.xz.sha256). Renovate moves NIM_VERSION; NIM_SHA256 is
-# written next to it by tools/nim_sha.py of zystem/renovatebot (the build fails at
-# `sha256sum -c` if the two do not match).
-ARG NIM_VERSION=2.2.4
-ARG NIM_SHA256=791802138aaf19c8579232c50b4998ce2ae2928b791127ce5b4ef3c7af53fb46
-RUN curl -sSfL -o /tmp/nim.tar.xz "https://nim-lang.org/download/nim-${NIM_VERSION}-linux_x64.tar.xz" \
-    && echo "$NIM_SHA256  /tmp/nim.tar.xz" | sha256sum -c - \
-    && tar -C /opt -xJf /tmp/nim.tar.xz \
-    && rm /tmp/nim.tar.xz
-ENV PATH=/opt/nim-${NIM_VERSION}/bin:$PATH
+FROM gcr.io/oss-fuzz-base/base-builder@sha256:5c9ca0aedf9137c79c36219a47904393c3a0dcfd9ac3ae0d6cefd47a69ce482b
+COPY --from=nim /opt/nim /opt/nim
+ENV PATH=/opt/nim/bin:$PATH
