@@ -13,6 +13,9 @@ permissions:
 
 jobs:
   test:
+    permissions:
+      contents: read
+      security-events: write
     uses: ./.github/workflows/ci.yml
 
   release:
