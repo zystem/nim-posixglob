@@ -26,7 +26,7 @@ git clone https://github.com/zystem/nim-posixglob && cd nim-posixglob
 git -c gpg.ssh.allowedSignersFile=docs/allowed_signers tag -v vX.Y.Z
 ```
 
-The output must say `Good "git" signature` and show the fingerprint above; compare the fingerprint with the one on the maintainer's GitHub profile, since the file in the repository is only as trustworthy as the repository. A change of the key is announced in the release notes and made in a commit that the previous key signed.
+The output must say `Good "git" signature` and show the fingerprint above; compare the fingerprint with the one on the maintainer's GitHub profile, since the file in the repository is only as trustworthy as the repository. The file has a second line, the key of the second maintainer, Juliesergienko (`SHA256:CJ6sDaGpNVxXxgfEprcfe2dzmDGtEaJmmhc2vsnVSgU`), written with the principal `*` (any name) so that no personal address is in a public file; a tag signed with it must say `Good "git" signature` with that fingerprint. No tag has been signed with it yet: **not run**, and the first one is checked with the command above before it is relied on. A change of the key is announced in the release notes and made in a commit that the previous key signed.
 
 ## Published vulnerability data
 
