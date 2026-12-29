@@ -10,7 +10,7 @@ None. The package uses the Nim standard library and the system C library only.
 
 | Dependency | How it is chosen | Where it is listed |
 |---|---|---|
-| Nim (`>= 1.6.0`), nimble | the Nim release of the user; CI uses 2.4.2 (mirror image) | `posixglob.nimble`, `.github/workflows/*.yml` |
+| Nim (`>= 1.6.0`), nimble | the Nim release of the user; CI uses 2.4.4 (mirror image) | `posixglob.nimble`, `.github/workflows/*.yml` |
 | clang (fuzz, static analysis) | the runner's packaged version | `tools/fuzz.py`, `tools/static.py` |
 | GitHub Actions | pinned by commit hash | `.github/workflows/*.yml` |
 
