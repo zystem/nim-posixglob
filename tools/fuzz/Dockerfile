@@ -6,7 +6,7 @@
 # nim-lang.org (that site answered 522 on 2026-12-25 and the build failed). Renovate
 # moves the tag and the digest together. tools/install_nim.py reads this line, so the jobs
 # `test` and `static` use the same Nim as this image.
-FROM ghcr.io/zystem/nim-upstream:2.4.2@sha256:1ea3d38e4ac7d2ec0ea304c0f8ca923cdcbe3d94953dc93ccac5e3541e28ec73 AS nim
+FROM ghcr.io/zystem/nim-upstream:2.4.4@sha256:b1a122dab489df93c0d16aaf3875933f756f8241e3e4932296d7727b26b0a127 AS nim
 
 FROM gcr.io/oss-fuzz-base/base-builder@sha256:58cefeca308a2c868dd9800d2e69dceab5f4ff13ad8585b95a65c0e44b187f89
 COPY --from=nim /opt/nim /opt/nim
