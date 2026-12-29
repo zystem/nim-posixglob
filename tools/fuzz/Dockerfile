@@ -8,6 +8,6 @@
 # `test` and `static` use the same Nim as this image.
 FROM ghcr.io/zystem/nim-upstream:2.4.2@sha256:1ea3d38e4ac7d2ec0ea304c0f8ca923cdcbe3d94953dc93ccac5e3541e28ec73 AS nim
 
-FROM gcr.io/oss-fuzz-base/base-builder@sha256:5c9ca0aedf9137c79c36219a47904393c3a0dcfd9ac3ae0d6cefd47a69ce482b
+FROM gcr.io/oss-fuzz-base/base-builder@sha256:58cefeca308a2c868dd9800d2e69dceab5f4ff13ad8585b95a65c0e44b187f89
 COPY --from=nim /opt/nim /opt/nim
 ENV PATH=/opt/nim/bin:$PATH
