@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `docs/releasing.md` and `SECURITY.md` say that `release.yml` ran on the real tag `v0.1.9` on 2026-12-30 (run 52754665110: all jobs passed; the release page exists with the notes of CHANGELOG and no assets; GitHub shows the tag as verified). Not run: a tag signed with the second maintainer's key.
 ## 0.1.9 (2026-12-30)
 
 - No change to the library code (`src/` is the same as in 0.1.8): this release changes CI, the docs and the list of signing keys, and is the first release made by the shared `release-library.yml` of zystem/ci (v0.1.4) on a real tag of this repository.
