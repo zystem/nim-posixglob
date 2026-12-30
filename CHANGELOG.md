@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.9 (2026-12-30)
+
+- No change to the library code (`src/` is the same as in 0.1.8): this release changes CI, the docs and the list of signing keys, and is the first release made by the shared `release-library.yml` of zystem/ci (v0.1.4) on a real tag of this repository.
 - Renovate's PR 42 and 43 of 2026-12-29: the calls of the common workflows move from zystem/ci v0.1.3 to v0.1.4 (`3a8d3bd`, pinned by hash; the tag was checked with `git ls-remote` on 2026-12-29), and the nim-analyzer image of `tools/nim-analyzer/Dockerfile` from 0.2.0 to 0.3.2 (`sha256:4d741d0d…`; 0.3.0 and later add the rule NA014, unchecked result). The job `nim-analyzer` passed on GitHub on both PRs with no finding. Not run: nim-analyzer 0.3.2 locally; `release.yml` on a real tag.
 - CI takes Nim 2.4.4 from the mirror image (Renovate's PR 36 of 2026-12-29, the first Nim bump through `tools/install_nim.py`; `test` and `static` passed on it). Run locally on 2026-12-29 with that Nim: `nimble test` (16 tests), `tools/coverage.py` (`src/posixglob.nim` 93.4 %, 71 of 76 lines; the C shim 100 %; was 91.0 % on 2.4.2) and `tools/static.py` (0 FAIL). The nim-analyzer image keeps its own Nim 2.4.2. Not run: Nim 1.6 and 2.0.
 - `renovate.json` no longer has `"schedule": ["before 6am on monday"]` (it was copied from a template on 2026-12-24, with no reason written down; the owner said on 2026-12-29 that Renovate need not wait for Monday), so the self-hosted Renovate (hourly) opens its pull requests at once; `prConcurrentLimit` stays 5. Run: the file is valid JSON. Not run: `renovate-config-validator`; what the first run after the merge opens.
