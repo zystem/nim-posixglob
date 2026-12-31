@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Renovate's PR 50 and 51 of 2026-12-31: the calls of the common workflows move from zystem/ci v0.1.5 to v0.1.6 (`5a16653`, pinned by hash; the tag was checked with `git ls-remote` on 2026-12-31; for one file in the nim-analyzer step nothing changes), and the digest of `gcr.io/oss-fuzz-base/base-builder` in `tools/fuzz/Dockerfile` moves to `1adb339`. All six checks passed on both PRs. Not run: `release.yml` with v0.1.6 on a real tag; what changed inside the base-builder image.
 - Renovate's PR 45 and 46 of 2026-12-30: the calls of the common workflows move from zystem/ci v0.1.4 to v0.1.5 (`390091a`, pinned by hash; the tag was checked with `git ls-remote` on 2026-12-30), and the digest of `gcr.io/oss-fuzz-base/base-builder` in `tools/fuzz/Dockerfile` moves to `2746059`. All six checks passed on both PRs. Not run: `release.yml` with v0.1.5 on a real tag.
 - `docs/releasing.md` and `SECURITY.md` say that `release.yml` ran on the real tag `v0.1.9` on 2026-12-30 (run 52754665110: all jobs passed; the release page exists with the notes of CHANGELOG and no assets; GitHub shows the tag as verified). Not run: a tag signed with the second maintainer's key.
 ## 0.1.9 (2026-12-30)
