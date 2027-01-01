@@ -1,7 +1,7 @@
-"""Installs the Nim of CI on a runner from the owner's mirror image, not from nim-lang.org.
+"""Installs the Nim of CI on a runner from the nim-pkg mirror image, not from nim-lang.org.
 
 The image is the first `FROM ... AS nim` line of tools/fuzz/Dockerfile (ghcr.io/zystem/nim-upstream,
-pinned by tag and digest; Renovate moves both), so the fuzz image and the jobs use one Nim. nim-lang.org
+the mirror of zystem/nim-pkg, pinned by tag and digest; Renovate moves both), so the fuzz image and the jobs use one Nim. nim-lang.org
 answered 522 on 2026-12-25 and failed the jobs. The Nim in the image is in /opt/nim; it is copied out
 of a container that is never started, and its bin/ directory is put on the PATH of the later steps
 of the job (GITHUB_PATH).
